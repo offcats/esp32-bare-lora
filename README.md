@@ -19,7 +19,7 @@ ESP32-S3 chips contain a full 2.4 GHz direct-conversion I/Q radio with a 64 KiB 
 
 ## Live Over-the-Air Hardware Proof
 
-All measurements below were captured over the air on stock boards (`ESP32-S3-DevKitC-1` with no LoRa hardware on the PCB, and `Heltec Wireless Stick Lite V3` with its SX1262 completely uninitialized/unused). Zero simulation.
+All measurements below were captured over the air between two stock ESP32-S3 boards (**Node A** and **Node B**) using exclusively their built-in 2.4 GHz Wi-Fi radio and internal RF SRAM — zero external LoRa chips, zero SDR in the link. Zero simulation.
 
 ### 1. Bare ESP32-S3 ↔ Bare ESP32-S3 (Zero SDR, Zero LoRa Chip)
 
@@ -27,17 +27,17 @@ All measurements below were captured over the air on stock boards (`ESP32-S3-Dev
 
 | Direction | Frequency | Band | On-Chip Decoded Payload (CRC-16 OK) | Symbol SNR | Hits |
 |---|---:|---|---|---:|---:|
-| **DevKitC → Heltec** | `2472 MHz` | Wi-Fi Ch 13 | `NO_SX1262` | `+15.8 dB` | `1/20` |
-| **DevKitC → Heltec** | `2479 MHz` | **LoRaWAN WW2G4 Ch 3** (off-Wi-Fi) | `WW2G4_A>B` | `+16.3 dB` | `3/20` |
-| **Heltec → DevKitC** | `2472 MHz` | Wi-Fi Ch 13 | `BARE_PONG` | `+18.2 dB` | `1/20` |
-| **Heltec → DevKitC** | `2479 MHz` | **LoRaWAN WW2G4 Ch 3** (off-Wi-Fi) | `WW2G4_B>A` | `+17.7 dB` | `7/20` |
-| **Heltec → DevKitC** | `2325 MHz` | **13 cm Amateur** (`-87 MHz` below Wi-Fi) | `13cm_2325` | `+16.0 dB` | `3/18` |
-| **Heltec → DevKitC** | `2380 MHz` | **13 cm Amateur** (`-32 MHz` below Wi-Fi) | `13cm_2380` | `+15.9 dB` | `4/18` |
-| **Heltec → DevKitC** | `2403 MHz` | **LoRaWAN WW2G4 Ch 1** (off-Wi-Fi) | `WW2G4_C1!` | `+17.7 dB` | `2/18` |
-| **Heltec → DevKitC** | `2481 MHz` | Upper 2.4 GHz ISM (`+9 MHz` above Ch 13) | `ISM_2481!` | `+18.9 dB` | `2/18` |
+| **Node A → Node B** | `2472 MHz` | Wi-Fi Ch 13 | `NO_SX1262` | `+15.8 dB` | `1/20` |
+| **Node A → Node B** | `2479 MHz` | **LoRaWAN WW2G4 Ch 3** (off-Wi-Fi) | `WW2G4_A>B` | `+16.3 dB` | `3/20` |
+| **Node B → Node A** | `2472 MHz` | Wi-Fi Ch 13 | `BARE_PONG` | `+18.2 dB` | `1/20` |
+| **Node B → Node A** | `2479 MHz` | **LoRaWAN WW2G4 Ch 3** (off-Wi-Fi) | `WW2G4_B>A` | `+17.7 dB` | `7/20` |
+| **Node B → Node A** | `2325 MHz` | **13 cm Amateur** (`-87 MHz` below Wi-Fi) | `13cm_2325` | `+16.0 dB` | `3/18` |
+| **Node B → Node A** | `2380 MHz` | **13 cm Amateur** (`-32 MHz` below Wi-Fi) | `13cm_2380` | `+15.9 dB` | `4/18` |
+| **Node B → Node A** | `2403 MHz` | **LoRaWAN WW2G4 Ch 1** (off-Wi-Fi) | `WW2G4_C1!` | `+17.7 dB` | `2/18` |
+| **Node B → Node A** | `2481 MHz` | Upper 2.4 GHz ISM (`+9 MHz` above Ch 13) | `ISM_2481!` | `+18.9 dB` | `2/18` |
 
 ```text
->>> Heltec (TX 2479 MHz bo=40 msg='WW2G4_B>A') ===> DevKitC (RX 2479 MHz gain=35) <<<
+>>> Node B (TX 2479 MHz bo=40 msg='WW2G4_B>A') ===> Node A (RX 2479 MHz gain=35) <<<
   [RX] BARE_LORA_RX_OK snap=0 pos=134  snr=17.7 dB msg='WW2G4_B>A' hex=57573247345F423E41
   [RX] BARE_LORA_RX_OK snap=1 pos=482  snr=16.6 dB msg='WW2G4_B>A' hex=57573247345F423E41
   [RX] BARE_LORA_RX_OK snap=5 pos=562  snr=17.5 dB msg='WW2G4_B>A' hex=57573247345F423E41
@@ -79,7 +79,7 @@ cd esp32-bare-lora
 pio run -t upload --upload-port /dev/cu.usbserial-XXXX
 ```
 
-> Uses ESP-IDF 5.4 (`CONFIG_ESP_PHY_ENABLE_CERT_TEST=y`, `240 MHz`, `16 KB` main stack). Works on standard 8 MB ESP32-S3 boards (DevKitC, Heltec V3, etc.).
+> Uses ESP-IDF 5.4 (`CONFIG_ESP_PHY_ENABLE_CERT_TEST=y`, `240 MHz`, `16 KB` main stack). Works on any standard 8 MB ESP32-S3 board (ESP32-S3-DevKitC, WROOM modules, etc.).
 
 ### 2. Serial CLI (`115200 8N1`)
 

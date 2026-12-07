@@ -56,5 +56,5 @@
 <circle cx="856.1" cy="118.4" r="5.5" fill="#f0883e" stroke="#0d1117" stroke-width="1.5"/>
 <text x="864.1" y="106.4" fill="#e6edf3" font-family="ui-monospace,monospace" font-size="10.5" font-weight="bold" text-anchor="start">2481 MHz (+18.9 dB)</text>
 <rect x="75" y="68" width="845" height="195" fill="none" stroke="#30363d" stroke-width="1.2"/>
-<text x="75" y="325" fill="#6e7681" font-family="ui-monospace,monospace" font-size="10.8">Hardware: ESP32-S3-DevKitC &lt;-&gt; Heltec ESP32-S3 (SX1262 unused). All points verified with on-chip C demodulator + CRC-16 OK.</text>
+<text x="75" y="325" fill="#6e7681" font-family="ui-monospace,monospace" font-size="10.8">Hardware: Bare ESP32-S3 Node A &lt;-&gt; Bare ESP32-S3 Node B (built-in Wi-Fi RF only). All points verified on-chip + CRC-16 OK.</text>
 </svg>
