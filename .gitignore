@@ -1,0 +1,10 @@
+.pio/
+build/
+__pycache__/
+*.pyc
+*.fc32
+*.cf32
+*.npy
+*.old
+.DS_Store
+sdkconfig.heltec_esp32s3_bare_lora
